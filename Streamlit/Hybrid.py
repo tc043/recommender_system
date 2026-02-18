@@ -4,12 +4,10 @@ import streamlit as st
 
 # Data handling dependencies
 import pandas as pd
-import numpy as np
 
 # Custom Libraries
 from Collab import collab_model
 from Content import content_model
-import numpy as np
 
 @st.cache_data
 def load_data():
