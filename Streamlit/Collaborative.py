@@ -41,13 +41,17 @@ def collaborative_recommendation(original_title, k=10, test_size=0.1):
 
     # Collect recommended movies info
     recommendations = []
+    # Create a lookup dictionary for O(1) access to movie information
+    movie_lookup = movies.drop_duplicates(subset='original_title').set_index('original_title')[['release_year', 'director', 'genres', 'tagline']].to_dict('index')
+
     for movie_title in recommended_movies:
-        movie_info = movies.loc[movies['original_title'] == movie_title, ['release_year', 'director', 'genres', 'tagline']].values[0]
-        year = movie_info[0]
-        director = movie_info[1]
-        genres = movie_info[2]
-        tagline = movie_info[3]
-        recommendations.append((movie_title, year, director, genres, tagline))
+        if movie_title in movie_lookup:
+            movie_info = movie_lookup[movie_title]
+            year = movie_info['release_year']
+            director = movie_info['director']
+            genres = movie_info['genres']
+            tagline = movie_info['tagline']
+            recommendations.append((movie_title, year, director, genres, tagline))
 
     return recommendations
 
