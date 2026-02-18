@@ -3,11 +3,12 @@ import pandas as pd
 from Collaborative import collaborative_recommendation
 from ContentBased import content_recommendation
 from Hybrid import hybrid_recommendation
+from config import MOVIE_DATASET_PATH
 
 # Load data and prepare it
 @st.cache_data
 def load_data():
-    movies_df = pd.read_csv("TMBD Movie Dataset.csv")
+    movies_df = pd.read_csv(MOVIE_DATASET_PATH)
     return movies_df
 
 movies = load_data()
@@ -29,7 +30,7 @@ if system_choice == "Content-Based Filtering":
 
     if title and no_of_recommendations:
         recommended_movies = content_recommendation(title, no_of_recommendations)
-    
+
 elif system_choice == "Collaborative Filtering":
     st.subheader("Collaborative Filtering")
     selected_movie_key = "collaborative_selected_movie"

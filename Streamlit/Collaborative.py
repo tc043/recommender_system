@@ -6,11 +6,12 @@ from surprise.model_selection import train_test_split
 
 # Data handling dependencies
 import pandas as pd
+from config import MOVIE_DATASET_PATH
 
 # Importing data
 @st.cache_data
 def load_data():
-    movies_df = pd.read_csv("TMBD Movie Dataset.csv")
+    movies_df = pd.read_csv(MOVIE_DATASET_PATH)
     movies_df.drop(columns=['budget','revenue','cast','homepage','runtime','Unnamed: 0'], inplace=True)
     return movies_df
 

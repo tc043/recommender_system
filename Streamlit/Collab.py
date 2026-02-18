@@ -3,11 +3,12 @@ import pandas as pd
 import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.feature_extraction.text import CountVectorizer
+from config import MOVIE_DATASET_PATH, LINKS_DATASET_PATH, RATINGS_DATASET_PATH
 
 # Importing data
-movies_df = pd.read_csv('TMBD Movie Dataset.csv')
-link_df = pd.read_csv('links_small.csv')
-ratings_df = pd.read_csv('ratings_small.csv')
+movies_df = pd.read_csv(MOVIE_DATASET_PATH)
+link_df = pd.read_csv(LINKS_DATASET_PATH)
+ratings_df = pd.read_csv(RATINGS_DATASET_PATH)
 ratings_df.drop(['timestamp'], axis=1,inplace=True)
 
 merged_df = pd.merge(ratings_df, link_df, on='movieId', how='inner')
@@ -22,7 +23,7 @@ indices=pd.Series(data=list(titles.index), index= titles['original_title'] )
 def collab_model(original_title):
 
     moviemat = merged_df.pivot_table(index='userId', columns='original_title', values='rating')
-    
+
     movie_ratings = moviemat[original_title]
     # Calculate correlation with other movies
     similar_to_movie = moviemat.corrwith(movie_ratings)
@@ -38,6 +39,6 @@ def collab_model(original_title):
     recommendations = []
     for movie_title in movie_indices:
         year = merged_df.loc[merged_df['original_title'] == movie_title, 'release_year'].values[0]
-        recommendations.append((movie_title, year))  
-        
+        recommendations.append((movie_title, year))
+
     return recommendations

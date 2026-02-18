@@ -9,11 +9,11 @@ import numpy as np
 # Custom Libraries
 from Collab import collab_model
 from Content import content_model
-import numpy as np
+from config import MOVIE_DATASET_PATH
 
 @st.cache_data
 def load_data():
-    movies_df = pd.read_csv("TMBD Movie Dataset.csv")
+    movies_df = pd.read_csv(MOVIE_DATASET_PATH)
     return movies_df
 
 movies = load_data()
@@ -38,7 +38,7 @@ def hybrid_recommendation(original_title):
         # Display recommendations
         for i, (original_title, year) in enumerate(content_recommendations, start=1):
             st.write(f"{i}. {original_title} ({year}) ")
-        
+
         st.subheader(f"Users Also Like : ")
         for i, (original_title, year) in enumerate(collab_recommendations, start=1):
             st.write(f"{i}. {original_title} ({year})")

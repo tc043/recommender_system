@@ -2,10 +2,11 @@ import streamlit as st
 import pandas as pd
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.feature_extraction.text import CountVectorizer
+from config import MOVIE_DATASET_PATH
 
 @st.cache_data
 def load_data():
-    data = pd.read_csv("TMBD Movie Dataset.csv")
+    data = pd.read_csv(MOVIE_DATASET_PATH)
     return data
 
 movies = load_data()
@@ -18,7 +19,7 @@ def format_names(x):
     else:
         # If input is not a string or doesn't contain '|', return an empty list
         return []
-    
+
 # Specify columns to process
 features = ['cast', 'keywords', 'genres']
 
@@ -45,7 +46,7 @@ def clean_data(x):
             return str.lower(x.replace(" ", ""))
         else:
             return ''
-        
+
 features = ['cast', 'keywords', 'director', 'genres']
 
 for feature in features:
@@ -54,23 +55,23 @@ for feature in features:
 def create_soup(row):
     # Join keywords, cast, and genres into a single string
     soup_parts = []
-    
+
     # Append keywords (if available)
     if isinstance(row['keywords'], list):
         soup_parts.extend(row['keywords'])
-    
+
     # Append cast (if available)
     if isinstance(row['cast'], list):
         soup_parts.extend(row['cast'])
-    
+
     # Append director (if available)
     if isinstance(row['director'], str):
         soup_parts.append(row['director'])
-    
+
     # Append genres (if available)
     if isinstance(row['genres'], list):
         soup_parts.extend(row['genres'])
-    
+
     # Join all soup parts into a single string
     return ' '.join(soup_parts)
 
@@ -94,14 +95,14 @@ indices=pd.Series(data=list(titles.index), index= titles['original_title'] )
 def content_based_recommender(title, no_of_recommendations):
     # Get the index of the movie that matches the title
     index = indices[title]
-    
+
     # Get the pairwsie similarity scores of all movies with the selected movie
     sim_scores = list(enumerate(cosine_sim[index]))
-    
+
     # Sort the movies based on the similarity scores in descending order
     sim_scores = sorted(sim_scores, key=lambda x: x[1], reverse=True)
-    
-    # Get the scores of the top n most similar movies 
+
+    # Get the scores of the top n most similar movies
     sim_scores = sim_scores[1:no_of_recommendations+1]
 
     # Get the movie indices
@@ -110,7 +111,7 @@ def content_based_recommender(title, no_of_recommendations):
     recommendations = []
     for (director, year, title) in (movies.iloc[movie_indices][['director', 'release_year', 'original_title']].values):
         recommendations.append((title, year, director))
-    
+
     return recommendations
 
 # Title and Sidebar

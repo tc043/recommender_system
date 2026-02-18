@@ -2,10 +2,11 @@ import streamlit as st
 import pandas as pd
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.feature_extraction.text import CountVectorizer
+from config import MOVIE_DATASET_PATH
 
 @st.cache_data
 def load_data():
-    data = pd.read_csv("TMBD Movie Dataset.csv")
+    data = pd.read_csv(MOVIE_DATASET_PATH)
     return data
 
 movies = load_data()
@@ -112,5 +113,3 @@ def content_model(title):
         recommendations.append((title, year))
     
     return recommendations
-
-
